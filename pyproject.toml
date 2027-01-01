@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hunchlog"
+version = "0.1.0"
+description = "Test what your agent remembers. A local ledger of predictions, counterexamples and retests."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+keywords = ["agents", "memory", "mcp", "evaluation", "sqlite"]
+dependencies = []
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.26,<2"]
+
+[project.scripts]
+hunchlog = "hunchlog.__main__:main"
+
+[tool.setuptools]
+packages = ["hunchlog"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

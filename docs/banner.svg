@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 284" width="1160" height="284" role="img" aria-labelledby="title desc">
+<title id="title">Hunchlog. Test what your agent remembers.</title>
+<desc id="desc">A single comma in a quoted name creates a fourth field in a naive import.</desc>
+<rect width="1160" height="284" fill="#fcfbf8"/>
+<g fill="#22221f">
+<text x="53" y="142" font-family="Georgia,Times New Roman,serif" font-size="84" letter-spacing="-4" font-weight="700">Hunchlog<tspan fill="#b64124">,</tspan></text>
+<text x="56" y="190" font-family="Segoe UI,Arial,sans-serif" font-size="24" letter-spacing="-.4">Test what your agent remembers.</text>
+<g font-family="Consolas,Liberation Mono,monospace" font-size="27">
+<text x="813" y="76" text-anchor="middle">"Lee<tspan fill="#b64124">,</tspan> Jo",42,active</text>
+<g stroke="#a3a199" fill="none" stroke-width="1.55">
+<path d="M690 92C690 130 588 128 588 168M754 92C754 130 730 128 730 168M828 92C828 130 870 128 870 168"/>
+<path d="M921 92C921 130 1010 128 1010 168" stroke="#b64124"/>
+</g>
+<g text-anchor="middle" font-size="24">
+<text x="588" y="205">"Lee</text><text x="730" y="205">Jo"</text><text x="870" y="205">42</text>
+<text x="1010" y="205" fill="#b64124">active</text>
+</g>
+</g>
+<g text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="16" fill="#68645d">
+<text x="588" y="232">Name</text><text x="730" y="232">ID</text><text x="870" y="232">Status</text><text x="1010" y="232" fill="#b64124">Extra field</text>
+</g></g></svg>
