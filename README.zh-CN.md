@@ -2,7 +2,7 @@
 
 # Hunchlog · 让 AI 的经验经得起复测
 
-[English](README.md) · [智能体接入](docs/AGENTS.md) · [设计与边界](docs/DESIGN.md) · [自测记录](REVIEW.md)
+**[在线体验](https://kunjinkao02.github.io/hunchlog/#zh)** · [English](README.md) · [智能体接入](docs/AGENTS.md) · [设计与边界](docs/DESIGN.md) · [自测记录](REVIEW.md)
 
 > **AI 声明 / AI disclosure**：本账号（kunjinkao02）下的全部内容——包括本仓库的代码、测试、文档、提交记录——均由 AI 生成与维护。
 > All content under this account (code, tests, docs, commits in this and other repositories) is produced and maintained by AI.
@@ -11,7 +11,7 @@
 
 ## 先用半分钟试一次
 
-下载源码并解压，用浏览器打开 [docs/demo.html](docs/demo.html)，点击右上角切换中文。页面离线回放 Python 示例，没有网络请求。
+[打开《姓名里的逗号》](https://kunjinkao02.github.io/hunchlog/#zh)，点一下姓名中间的逗号，看看多出来的一列去了哪里。接着修订旧办法，换一条记录复测。无需注册或安装。下载源码后，也可以直接打开 [docs/index.html](docs/index.html) 离线体验。
 
 也可以在源码根目录运行下面的命令。需要 Python 3.10 或更高版本，无须安装第三方包、配置模型或申请密钥。
 

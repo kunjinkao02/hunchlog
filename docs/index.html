@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Hunchlog — A comma in a name</title>
+<meta name="description" content="Try a small experiment with AI agent memory. See how a CSV rule fails, how a correction is recorded and why a new case matters.">
+<link rel="canonical" href="https://kunjinkao02.github.io/hunchlog/">
+<meta property="og:title" content="Hunchlog — Test what your agent remembers">
+<meta property="og:description" content="A comma inside a name breaks a CSV import. Follow the evidence from a failed prediction to a new test.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kunjinkao02.github.io/hunchlog/">
+<style>
+:root{--ink:#22221f;--muted:#65645f;--spot:#b64124;--paper:#fcfbf8;--rule:#dad8d0;--serif:Georgia,"Times New Roman","Songti SC","Noto Serif CJK SC","SimSun",serif;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.67 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
+button{cursor:pointer;border:0;background:none;padding:0;color:inherit;font:inherit}
+button:focus-visible,summary:focus-visible{outline:2px solid var(--spot);outline-offset:5px}
+header,main{width:min(790px,89%);margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:31px 0 18px;border-bottom:1px solid var(--ink)}
+.brand{font:700 28px/1 var(--serif);letter-spacing:-1.3px}
+.brand span{color:var(--spot);font-size:1.3em;line-height:0;padding-left:1px}
+nav{display:flex;align-items:center;gap:18px;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--spot);text-decoration:underline}
+nav a:focus-visible{outline:2px solid var(--spot);outline-offset:4px}
+#lang{font-size:14px;color:var(--muted)}
+#lang:hover,#prev:hover,summary:hover{color:var(--spot)}
+h1{font:normal clamp(39px,5.2vw,60px)/1.16 var(--serif);letter-spacing:-.045em;margin:clamp(36px,6vh,68px) 0 17px;text-wrap:balance}
+html[lang=zh] h1{font-size:clamp(33px,4.5vw,49px);font-weight:700;letter-spacing:.01em}
+p{margin:0}#lead{font-size:19px;max-width:720px;line-height:1.75}
+html[lang=zh] #lead{font-size:18px}
+.inline{border-bottom:1px dashed currentColor;color:var(--spot);line-height:1.35;white-space:nowrap}
+.inline:hover{border-bottom-style:solid}
+figure{margin:0;padding:46px 0 35px;text-align:center}
+#diagram{position:relative;min-height:185px;isolation:isolate}
+#source{display:inline-block;font:clamp(22px,3.1vw,37px)/1.4 var(--mono);white-space:pre;letter-spacing:-.045em}
+#source.long{font-size:clamp(17px,2.4vw,31px)}
+#source i{color:var(--spot);font-style:normal;font-weight:bold}
+#source .special{position:relative;color:var(--spot);font-weight:700;letter-spacing:inherit;font-family:inherit}
+#source .special:hover{background:#f7e5df}
+#source .special:after{content:"";position:absolute;left:-.14em;bottom:-.05em;width:.74em;height:.82em;border:1.8px solid var(--spot);border-radius:53% 42% 60% 40%;transform:rotate(12deg);pointer-events:none}
+#links{position:absolute;inset:0;width:100%;height:100%;z-index:-1;overflow:visible}
+#columns{display:flex;justify-content:space-around;align-items:start;margin:84px auto 0;width:93%}
+.cell{width:25%;min-width:0}.cell:first-child:nth-last-child(3){width:43%}
+.cell b{font:normal clamp(19px,2.5vw,29px)/1.32 var(--mono);letter-spacing:-.035em;display:block;white-space:pre;min-height:1.32em}
+.cell small{display:block;color:var(--muted);margin-top:6px;font-size:14px}.cell.bad b,.cell.bad small{color:var(--spot)}
+.cell.multi b{font-size:clamp(16px,2.15vw,25px)}
+#links path{fill:none;stroke:#a3a199;stroke-width:1.25}
+#links path.error{stroke:var(--spot);stroke-width:1.55}
+figcaption{margin:22px auto 0;font-size:14px;color:var(--muted)}
+.reading{border-top:1px solid var(--rule);padding-top:23px}
+.reading p{font-size:17px;line-height:1.85;max-width:736px;text-wrap:pretty}
+.actions{display:flex;align-items:center;gap:24px;margin:23px 0 42px;flex-wrap:wrap}
+#next{font-weight:550;font-size:16px;border-bottom:1.5px solid currentColor;line-height:1.85}
+#next:after{content:"→";display:inline-block;margin-left:12px;transition:transform .18s}
+#next:hover{color:var(--spot)}
+#next:hover:after{transform:translateX(4px)}
+#prev{color:var(--muted);font-size:14px}
+details{border-top:1px solid var(--rule);padding:15px 0 40px;color:var(--muted);font-size:14px}
+summary{cursor:pointer;width:fit-content;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"＋";margin-right:8px}
+details[open] summary:before{content:"−"}
+#notes{padding:18px 0 0;color:var(--ink)}
+#notes p{margin:0 0 12px}
+#notes div{display:grid;grid-template-columns:8em 1fr;border-bottom:1px solid var(--rule);padding:9px 0;gap:8px}
+#notes code{font:14px/1.7 var(--mono);color:var(--spot)}
+#notes pre{font:15px/1.6 var(--mono);white-space:pre-wrap;color:var(--ink);padding:3px 0}
+@media(max-width:620px){
+ header{padding:22px 0 14px}.brand{font-size:25px}
+ header,main{width:89%}h1{margin-top:34px}
+ #lead,html[lang=zh] #lead,.reading p{font-size:16px;line-height:1.8}
+ #source{font-size:clamp(19px,5.9vw,27px)}
+ #source.long{font-size:clamp(15px,4.9vw,22px)}
+ figure{padding:37px 0 26px}#columns{width:105%;margin:68px -2.5% 0}
+ .cell b{font-size:clamp(15px,4.5vw,23px)}
+ .cell.multi b{font-size:clamp(13px,3.7vw,20px)} .cell small{font-size:12px}
+ #diagram{min-height:146px}figcaption{margin-top:15px;font-size:13px}
+ .actions{gap:16px;margin:17px 0 33px}#next{font-size:15px}
+ #notes div{display:block}#notes code{display:block}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="brand">Hunchlog<span>,</span></div><nav><a href="https://github.com/kunjinkao02/hunchlog">GitHub ↗</a><button id="lang">中文</button></nav></header>
+<main>
+<article>
+<h1 id="title"></h1>
+<p id="lead"></p>
+<figure>
+ <div id="diagram">
+  <div id="source"></div>
+  <svg id="links" aria-hidden="true"></svg>
+  <div id="columns"></div>
+ </div>
+ <figcaption id="caption"></figcaption>
+</figure>
+<div class="reading" aria-live="polite">
+<p id="explain"></p>
+<div class="actions"><button id="next"></button><button id="prev"></button></div>
+</div>
+</article>
+<details>
+ <summary id="more"></summary>
+ <div id="notes"></div>
+</details>
+<noscript>Run python -m hunchlog demo for a text version of the example.</noscript>
+</main>
+<script>
+const replay={"clean": ["Jo Lee", "42", "active"], "input": "\"Lee, Jo\",42,active", "split": ["\"Lee", " Jo\"", "42", "active"], "before": "challenged", "after_revision": "needs_retest", "regression": ["Lee, Jo", "42", "active"], "fresh_input": "\"Sam \"\"Sammy\"\"\nLi\",18,active", "fresh_result": ["Sam \"Sammy\"\nLi", "18", "active"], "finding": "supported", "task_status": "partial", "status": {"methods": 1, "states": {"csv-row": "supported"}, "pending": [], "findings": {"rejected": 1, "supported": 1}, "tasks": {"blocked": 1, "partial": 1}, "misses": 0, "reuse_trials": 1}};
+const $=id=>document.getElementById(id);
+let zh=location.hash==="#zh" || (location.hash!=="#en" && navigator.language.startsWith("zh"));
+let step=0,plain=false;
+const tr=(cn,en)=>zh?cn:en;
+function node(tag,text,cls=""){
+ const el=document.createElement(tag);el.textContent=text;el.className=cls;return el;
+}
+function connect(){
+ const box=$("diagram").getBoundingClientRect();
+ const from=[...$("source").querySelectorAll("span")];
+ const to=[...$("columns").children];
+ const svg=$("links");svg.replaceChildren();
+ from.forEach((el,i)=>{
+  const a=el.getBoundingClientRect(),b=to[i].getBoundingClientRect();
+  const x=a.left+a.width/2-box.left, y=a.bottom-box.top+6;
+  const u=b.left+b.width/2-box.left, v=b.top-box.top-9;
+  const path=document.createElementNS("http://www.w3.org/2000/svg","path");
+  path.setAttribute("d","M"+x+" "+y+" C"+x+" "+(y+32)+" "+u+" "+(v-32)+" "+u+" "+v);
+  if(to[i].classList.contains("bad"))path.setAttribute("class","error");
+  svg.append(path);
+ });
+}
+function render(){
+ document.documentElement.lang=zh?"zh":"en";
+ $("lang").textContent=tr("English","中文");
+ const ordinary=step===0&&plain, broken=step===0&&!plain, fixed=step===1, fresh=step===2;
+ const title=tr("姓名里的逗号","A comma in a name");
+ $("title").textContent=title;document.title="Hunchlog — "+title;
+ const lead=[
+  tr("上次导入名单，AI 记住了一个办法，遇到逗号就换列。今天它碰上了 Lee, Jo。","Last time, splitting at every comma gave the agent a name, an ID and a status. Today it met Lee, Jo."),
+  tr("新办法只在引号外分列。原来那条记录读对了。","The revised rule treats commas inside quotes as text. The original row now reads correctly."),
+  tr("这次换个人。名字里有引号，还分成了两行。","A different name includes quotation marks and runs onto a second line.")
+ ];
+ $("lead").textContent=lead[step];
+ const values=ordinary?replay.clean:broken?replay.split:fixed?replay.regression:replay.fresh_result;
+ const nameField=(fresh?replay.fresh_input:replay.input).split(",").slice(0,-2).join(",");
+ const parts=ordinary||broken?values:[nameField,...values.slice(1)];
+ const src=$("source");src.className=fresh?"long":"";src.replaceChildren();
+ parts.forEach((part,i)=>{
+  if(broken&&i===1){
+    const comma=node("button",",","special");
+    comma.setAttribute("aria-label",tr("改用不含逗号的姓名","Try a name without a comma"));
+    comma.onclick=()=>{plain=true;render()};src.append(comma);
+  }else if(i)src.append(document.createTextNode(","));
+  let span=node("span",part);
+  if((fixed||fresh)&&i===0){
+   const pieces=part.split(fresh?"\n":",");
+   span.replaceChildren(pieces[0],node("i",fresh?"↵":","),pieces[1]);
+  }
+  src.append(span);
+ });
+ const labels=zh?["姓名","编号","状态","多余的一列"]:["Name","ID","Status","Extra field"];
+ $("columns").replaceChildren();
+ values.forEach((v,i)=>{
+  let cell=node("div","",broken&&i===3?"cell bad":fresh&&i===0?"cell multi":"cell");
+  cell.append(node("b",v),node("small",labels[i]));$("columns").append(cell);
+ });
+ const captions=[
+  tr("姓名被拆开，后面两列跟着错位。","The split name shifts both remaining fields."),
+  tr("编号回到了第二列，姓名里的逗号也还在。","The ID is back in the second column. The name keeps its comma."),
+  tr("↵ 表示原文中的换行。姓名仍占一列。","↵ marks a line break in the original. The name still fits in one field.")
+ ];
+ $("caption").textContent=ordinary?tr("姓名里没有逗号，刚好分成三列。","Without the extra comma the split works."):captions[step];
+ if(step===0){
+  const toggle=node("button",ordinary?tr("换回 Lee, Jo","Restore Lee, Jo"):tr("换成 Jo Lee 看看","Try Jo Lee instead"),"inline");
+  toggle.onclick=()=>{plain=!plain;render();$("caption").querySelector("button").focus({preventScroll:true})};
+  $("caption").append(" ",toggle);
+ }
+ $("explain").textContent=[
+  tr("Hunchlog 暂停使用这条规则。下次 AI 查到它，也能看到这个反例。","Hunchlog keeps this row alongside the rule it broke. The next agent can see exactly where the shortcut failed."),
+  tr("这一行读对了。Hunchlog 给第二版留了个问号，换个名字还行吗？","This row now works. Hunchlog keeps the revision open for one more question. Does it handle a different name?"),
+  tr("新例子通过了，旧反例也留在账本里。整份名单还在等人确认，Hunchlog 把这两件事分开记。","The new case passes. Hunchlog keeps the earlier failure on file and leaves the import open until someone approves it.")
+ ][step];
+ if(ordinary)$("explain").textContent=tr("这是旧办法能处理的情况。只拿这样的名字测试，就发现不了刚才的错误。","This is the input the old rule handles. Repeating it would hide the failure on quoted names.");
+ $("next").textContent=[
+  tr("试试只在引号外分列","Respect the quotes"),
+  tr("换一条记录试试","Try a different record"),
+  tr("再看一遍旧办法","Replay the original")
+ ][step];
+ $("prev").textContent=tr("上一步","Back");$("prev").hidden=step===0;
+ $("more").textContent=tr("查看这次试验的记录","View the trial log");
+ const notes=$("notes");notes.replaceChildren();
+ const lines=[
+  ["predict",tr("第 1 版预期得到三列，姓名应当完整。","Version 1 predicts three fields and an intact name.")],
+  ["verify",tr("实际四列，姓名拆开。预测被推翻，导入受阻。","Four fields. The rule failed and the import stopped.")],
+  ["revise",tr("第 2 版改用 csv.reader。原例通过，新例待验。","Version 2 uses csv.reader. The regression passes. A new case is due.")],
+  ["reuse",tr("新例的姓名包含转义引号和换行。","The next record contains escaped quotes and a line break.")],
+  ["verify",tr("三个字段逐一匹配。预测得到支持，任务部分完成。","All three fields match. Prediction supported, task partially complete.")]
+ ];
+ lines.slice(0,[2,3,5][step]).forEach(([a,b])=>{const row=node("div","");row.append(node("code",a),node("span",b));notes.append(row)});
+ notes.append(node("pre","python -m hunchlog demo"),node("p",tr("这里回放的是 Python 用虚构数据算出的结果。运行上面的命令可以在本机复现。","This page replays a Python run on synthetic data. Run the command above to reproduce it locally.")));
+ connect();
+}
+$("next").onclick=()=>{step=(step+1)%3;plain=false;render()};
+$("prev").onclick=()=>{step=Math.max(0,step-1);render()};
+$("lang").onclick=()=>{zh=!zh;location.hash=zh?"zh":"en";render()};
+window.addEventListener("hashchange",()=>{zh=location.hash==="#zh" || (location.hash!=="#en" && navigator.language.startsWith("zh"));render()});
+window.addEventListener("resize",connect);
+document.addEventListener("keydown",e=>{
+ if(e.key==="ArrowRight")$("next").click();
+ if(e.key==="ArrowLeft"&&step)$("prev").click();
+});
+render();
+</script>
+</body>
+</html>

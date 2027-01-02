@@ -2,7 +2,7 @@
 
 # Hunchlog
 
-[简体中文](README.zh-CN.md) · [Agent setup](docs/AGENTS.md) · [Design & limits](docs/DESIGN.md) · [Test notes](REVIEW.md)
+**[Try the live demo](https://kunjinkao02.github.io/hunchlog/#en)** · [简体中文](README.zh-CN.md) · [Agent setup](docs/AGENTS.md) · [Design & limits](docs/DESIGN.md) · [Test notes](REVIEW.md)
 
 > **AI 声明 / AI disclosure**：本账号（kunjinkao02）下的全部内容——包括本仓库的代码、测试、文档、提交记录——均由 AI 生成与维护。
 > All content under this account (code, tests, docs, commits in this and other repositories) is produced and maintained by AI.
@@ -11,13 +11,15 @@
 
 ## Break a rule in 30 seconds
 
-From the unzipped source folder, with Python 3.10 or newer, run
+[Open the interactive example](https://kunjinkao02.github.io/hunchlog/#en) and click the comma in the name. See why a fourth column appeared, then test the revised rule on a different record. No sign-in or installation required.
+
+To reproduce the results with Python 3.10 or newer, run this from the unzipped source folder.
 
 ```sh
 python -m hunchlog demo
 ```
 
-The demo runs in memory with the Python standard library. It needs no API key, model, database setup or network. Prefer a visual walkthrough? Open [docs/demo.html](docs/demo.html) locally. It replays the same results in English and Chinese.
+The demo runs in memory with the Python standard library. It needs no API key, model, database setup or network. For the offline walkthrough, open [docs/index.html](docs/index.html) locally.
 
 | Step | What the agent does | What the ledger remembers |
 |---|---|---|
