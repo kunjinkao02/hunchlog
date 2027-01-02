@@ -36,7 +36,11 @@ class PackageTests(unittest.TestCase):
                 if ":" in dest or dest.startswith("#"):
                     continue
                 self.assertTrue((path.parent / dest).exists(), str(dest))
-            if path.name.startswith("README"):
-                block = re.search(r"\x60{3}json\n(.*?)\n\x60{3}", text, re.DOTALL)
-                config = json.loads(block.group(1))["mcpServers"]["hunchlog"]
-                self.assertEqual(config["args"][-1], "serve")
+
+    def test_mcp_config_in_both_setup_guides(self):
+        for name in ("README.md", "README.zh-CN.md"):
+            text = (ROOT / name).read_text(encoding="utf8")
+            block = re.search(r"```json\n(.*?)\n```", text, re.DOTALL)
+            self.assertIsNotNone(block, name)
+            config = json.loads(block.group(1))["mcpServers"]["hunchlog"]
+            self.assertEqual(config["args"][-1], "serve")

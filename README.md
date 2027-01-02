@@ -9,6 +9,8 @@
 
 **Will yesterday's fix work on a different input?** Hunchlog gives a coding agent a local record of what it tried, what would prove it wrong and what happened next. Use it from Python, a terminal or an MCP client.
 
+**[First comparison with plain notes](experiments/01/report.md)** · On 24 synthetic tasks, the agent matched the answer key 20 times without history, 24 with the same records in a text file and 22 with Hunchlog. One encoding error affected two answers. This pilot found no advantage over notes.
+
 ## Break a rule in 30 seconds
 
 [Open the interactive example](https://kunjinkao02.github.io/hunchlog/#en) and click the comma in the name. See why a fourth column appeared, then test the revised rule on a different record. No sign-in or installation required.
@@ -28,7 +30,7 @@ The demo runs in memory with the Python standard library. It needs no API key, m
 | Revise | Switch to a CSV reader. The old row parses correctly. | v2 is still `needs_retest`. Replaying the old row only checks the fix. |
 | Reuse | Test a different name with escaped quotes and an embedded newline. | The new row matches exactly. The prediction is `supported`. The full import remains `partial` pending approval. |
 
-This example actually runs both parsers. For your own work, the human or agent runs the experiment and submits observations. **Hunchlog records evidence and enforces the sequence. It cannot decide whether an observation is true.**
+The Python command runs both parsers. The web page replays their recorded outputs. For your own work, the human or agent runs the experiment and submits observations. **Hunchlog records evidence and enforces the sequence. It cannot decide whether an observation is true.**
 
 ## Connect an agent
 

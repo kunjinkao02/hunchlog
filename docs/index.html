@@ -25,6 +25,8 @@ nav{display:flex;align-items:center;gap:18px;font-size:14px}
 nav a{color:var(--muted);text-decoration:none}
 nav a:hover{color:var(--spot);text-decoration:underline}
 nav a:focus-visible{outline:2px solid var(--spot);outline-offset:4px}
+#context{font-size:14px;color:var(--muted);margin:10px 0 0}
+#results{color:var(--spot);text-underline-offset:3px}
 #lang{font-size:14px;color:var(--muted)}
 #lang:hover,#prev:hover,summary:hover{color:var(--spot)}
 h1{font:normal clamp(39px,5.2vw,60px)/1.16 var(--serif);letter-spacing:-.045em;margin:clamp(36px,6vh,68px) 0 17px;text-wrap:balance}
@@ -90,6 +92,7 @@ details[open] summary:before{content:"−"}
 <article>
 <h1 id="title"></h1>
 <p id="lead"></p>
+<p id="context"><span id="replay-note"></span> <a id="results"></a></p>
 <figure>
  <div id="diagram">
   <div id="source"></div>
@@ -145,6 +148,9 @@ function render(){
   tr("这次换个人。名字里有引号，还分成了两行。","A different name includes quotation marks and runs onto a second line.")
  ];
  $("lead").textContent=lead[step];
+ $("replay-note").textContent=tr("这是用虚构数据做的 Python 演示回放。","This example replays a Python script on fictional data.");
+ $("results").textContent=tr("查看 AI 对照实验","See the agent comparison");
+ $("results").href="https://github.com/kunjinkao02/hunchlog/blob/main/experiments/01/"+tr("report.zh-CN.md","report.md");
  const values=ordinary?replay.clean:broken?replay.split:fixed?replay.regression:replay.fresh_result;
  const nameField=(fresh?replay.fresh_input:replay.input).split(",").slice(0,-2).join(",");
  const parts=ordinary||broken?values:[nameField,...values.slice(1)];
@@ -180,7 +186,7 @@ function render(){
   $("caption").append(" ",toggle);
  }
  $("explain").textContent=[
-  tr("Hunchlog 暂停使用这条规则。下次 AI 查到它，也能看到这个反例。","Hunchlog keeps this row alongside the rule it broke. The next agent can see exactly where the shortcut failed."),
+  tr("Hunchlog 保留了这个反例。修订规则后，才能在账本里登记新的试验。","Hunchlog keeps this counterexample and blocks new trials on this version. The next agent can look up what went wrong."),
   tr("这一行读对了。Hunchlog 给第二版留了个问号，换个名字还行吗？","This row now works. Hunchlog keeps the revision open for one more question. Does it handle a different name?"),
   tr("新例子通过了，旧反例也留在账本里。整份名单还在等人确认，Hunchlog 把这两件事分开记。","The new case passes. Hunchlog keeps the earlier failure on file and leaves the import open until someone approves it.")
  ][step];
@@ -201,7 +207,7 @@ function render(){
   ["verify",tr("三个字段逐一匹配。预测得到支持，任务部分完成。","All three fields match. Prediction supported, task partially complete.")]
  ];
  lines.slice(0,[2,3,5][step]).forEach(([a,b])=>{const row=node("div","");row.append(node("code",a),node("span",b));notes.append(row)});
- notes.append(node("pre","python -m hunchlog demo"),node("p",tr("这里回放的是 Python 用虚构数据算出的结果。运行上面的命令可以在本机复现。","This page replays a Python run on synthetic data. Run the command above to reproduce it locally.")));
+ notes.append(node("pre","python -m hunchlog demo"),node("p",tr("运行上面的命令可以在本机复现这次演示。","Run the command above to reproduce this example locally.")));
  connect();
 }
 $("next").onclick=()=>{step=(step+1)%3;plain=false;render()};

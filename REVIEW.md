@@ -2,6 +2,8 @@
 
 The maintainer tests were followed by separate AI reviews of the state machine and the public archive. Human review, long-term trials and evidence of productivity gains remain open.
 
+The [first agent comparison](experiments/01/report.md) reports task outcomes separately from the software checks below. You can [rescore the synthetic cases](experiments/01/score.py) locally.
+
 ## What broke during development
 
 The first real stdio exchange returned the prediction ID under an extra `result` object. The next tool could not read the expected top-level ID. The adapter now exposes evaluated parameter and return types, including a string-keyed dictionary as its structured output. The test still reads the ID directly and passes it to the next call.
